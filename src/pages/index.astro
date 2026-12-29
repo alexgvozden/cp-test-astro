@@ -1,0 +1,24 @@
+---
+import { tipAt } from '../tips';
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Trip tips</title>
+  </head>
+  <body>
+    <h1>Trip tips</h1>
+    <p>Small tips for a short trip, one at a time.</p>
+    <p id="tip">{tipAt(0)}</p>
+    <button id="next">Next tip</button>
+    <script>
+      import { tipAt } from '../tips';
+      let index = 0;
+      document.querySelector('#next')!.addEventListener('click', () => {
+        index += 1;
+        document.querySelector('#tip')!.textContent = tipAt(index);
+      });
+    </script>
+  </body>
+</html>
